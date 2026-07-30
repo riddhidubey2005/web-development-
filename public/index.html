@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoComplexity Pro - AI-Powered Algorithm Complexity Analyzer</title>
+  <meta name="description" content="A professional dashboard containing 54 algorithms, static code complexity analysis, side-by-side comparison tools, and detailed visualizations.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- External JS Libraries (CDNs) -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Prism.js Syntax Highlighting -->
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <!-- html2pdf.js for report downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-icon-wrapper">
+            <i data-lucide="cpu" class="logo-icon"></i>
+          </div>
+          <span class="logo-text">AlgoComplexity<span class="logo-highlight">Pro</span></span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard & Library</span>
+        </button>
+        <button class="nav-btn" data-tab="analyzer">
+          <i data-lucide="terminal"></i>
+          <span>AI Code Analyzer</span>
+        </button>
+        <button class="nav-btn" data-tab="compare">
+          <i data-lucide="git-compare"></i>
+          <span>Compare Algorithms</span>
+        </button>
+        <button class="nav-btn" data-tab="history">
+          <i data-lucide="history"></i>
+          <span>Analysis History</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="theme-toggler" id="theme-toggle" title="Toggle Light/Dark Theme">
+          <i data-lucide="moon" class="dark-icon"></i>
+          <i data-lucide="sun" class="light-icon"></i>
+          <span>Dark Mode</span>
+        </div>
+        <div class="user-status-card">
+          <div class="status-indicator"></div>
+          <div class="status-info">
+            <p class="status-title">Backend Status</p>
+            <p class="status-value" id="server-status">Connecting...</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top Search & Filter Bar -->
+      <header class="app-header">
+        <div class="header-title-section">
+          <h1 id="tab-heading">Dashboard</h1>
+          <p id="tab-subheading" class="subtitle">Explore 54 classic computer science algorithms</p>
+        </div>
+        
+        <div class="header-actions" id="header-search-bar">
+          <div class="search-input-wrapper">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="algo-search-input" placeholder="Search algorithms by name or key..." />
+            <button id="clear-search-btn" class="clear-btn" style="display: none;">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Content Tabs -->
+      <div class="content-scroll-area">
+        
+        <!-- TAB 1: DASHBOARD & LIBRARY -->
+        <section id="tab-dashboard" class="tab-pane active">
+          <!-- Library Statistics -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-bg bg-primary">
+                <i data-lucide="list-ordered"></i>
+              </div>
+              <div class="stat-details">
+                <h3>54</h3>
+                <p>Supported Algorithms</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-bg bg-secondary">
+                <i data-lucide="layers"></i>
+              </div>
+              <div class="stat-details">
+                <h3>8</h3>
+                <p>Structure Categories</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-bg bg-success">
+                <i data-lucide="zap"></i>
+              </div>
+              <div class="stat-details">
+                <h3>O(1) to O(N!)</h3>
+                <p>Complexity Ranges</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-bg bg-warning">
+                <i data-lucide="line-chart"></i>
+              </div>
+              <div class="stat-details">
+                <h3>Interactive</h3>
+                <p>Performance Graphs</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Category Filtering Tabs -->
+          <div class="filter-bar">
+            <div class="category-filters-container" id="category-filter-chips">
+              <button class="filter-chip active" data-category="all">All Categories</button>
+              <button class="filter-chip" data-category="sorting">Sorting</button>
+              <button class="filter-chip" data-category="searching">Searching</button>
+              <button class="filter-chip" data-category="graph">Graph</button>
+              <button class="filter-chip" data-category="dynamic programming">Dynamic Programming</button>
+              <button class="filter-chip" data-category="greedy">Greedy</button>
+              <button class="filter-chip" data-category="string algorithms">String</button>
+              <button class="filter-chip" data-category="tree algorithms">Trees</button>
+              <button class="filter-chip" data-category="backtracking">Backtracking</button>
+            </div>
+          </div>
+          
+          <!-- Library Grid -->
+          <div class="algo-grid" id="algo-cards-grid">
+            <!-- Algorithm cards will be dynamically rendered here -->
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Fetching algorithm catalog...</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- TAB 2: AI CODE ANALYZER -->
+        <section id="tab-analyzer" class="tab-pane">
+          <div class="analyzer-layout">
+            <!-- Left: Inputs -->
+            <div class="analyzer-input-card glass-card">
+              <div class="card-header-actions">
+                <h2>Code Analysis Panel</h2>
+                <div class="template-selector-wrapper">
+                  <label for="code-template-select">Samples:</label>
+                  <select id="code-template-select">
+                    <option value="">-- Choose Template --</option>
+                    <option value="bubble">Bubble Sort (Iterative O(n²))</option>
+                    <option value="binary">Binary Search (Iterative O(log n))</option>
+                    <option value="fib_recur">Fibonacci (Recursive O(2ⁿ))</option>
+                    <option value="fib_dp">Fibonacci (Dynamic Programming O(n))</option>
+                    <option value="nested">Matrix Multiplication (Nested O(n³))</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="analyzer-settings">
+                <div class="setting-item">
+                  <label for="code-lang-select"><i data-lucide="code-2"></i> Language</label>
+                  <select id="code-lang-select">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="cpp">C++</option>
+                    <option value="java">Java</option>
+                    <option value="c">C</option>
+                  </select>
+                </div>
+                
+                <div class="setting-item upload-btn-wrapper">
+                  <button class="btn btn-secondary btn-icon-only" id="upload-trigger" title="Upload Code File">
+                    <i data-lucide="upload-cloud"></i> Upload File
+                  </button>
+                  <input type="file" id="file-uploader" accept=".js,.py,.java,.cpp,.c,.h" style="display: none;" />
+                </div>
+              </div>
+              
+              <div class="editor-container">
+                <textarea id="code-input" class="code-editor-textarea" placeholder="// Paste or type your algorithm code here for analysis...
+function myAlgorithm(n) {
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      count++;
+    }
+  }
+  return count;
+}"></textarea>
+              </div>
+              
+              <div class="analyzer-actions">
+                <button id="analyze-btn" class="btn btn-primary btn-full">
+                  <i data-lucide="play"></i> Analyze Algorithm Complexity
+                </button>
+              </div>
+            </div>
+            
+            <!-- Right: Results Panel -->
+            <div class="analyzer-result-card glass-card" id="analyzer-result-panel">
+              <div class="result-placeholder">
+                <div class="placeholder-icon">
+                  <i data-lucide="brain-circuit"></i>
+                </div>
+                <h3>Analysis Results Awaiting</h3>
+                <p>Paste your custom code and click "Analyze Algorithm Complexity" to estimate Big-O complexities and receive structural feedback.</p>
+              </div>
+              
+              <!-- Content loaded via JavaScript -->
+              <div class="result-content-container" style="display: none;">
+                <div class="result-banner">
+                  <div class="complexity-badge time-badge">
+                    <span class="badge-label">Time Complexity</span>
+                    <span class="badge-value" id="result-time-complexity">O(n²)</span>
+                  </div>
+                  <div class="complexity-badge space-badge">
+                    <span class="badge-label">Space Complexity</span>
+                    <span class="badge-value" id="result-space-complexity">O(1)</span>
+                  </div>
+                </div>
+                
+                <!-- Reasoning -->
+                <div class="section-card">
+                  <h4><i data-lucide="info"></i> Complexity Derivation</h4>
+                  <p id="result-reasoning" class="reasoning-text"></p>
+                </div>
+
+                <div class="analysis-grid-layout">
+                  <!-- Code Metrics -->
+                  <div class="section-card">
+                    <h4><i data-lucide="bar-chart-2"></i> Static Metrics</h4>
+                    <ul class="metrics-list">
+                      <li>
+                        <span>Total Lines Analyzed:</span>
+                        <strong id="metric-total-lines">0</strong>
+                      </li>
+                      <li>
+                        <span>Loops Detected:</span>
+                        <strong id="metric-loops">0</strong>
+                      </li>
+                      <li>
+                        <span>Max Nesting Depth:</span>
+                        <strong id="metric-nesting">0</strong>
+                      </li>
+                      <li>
+                        <span>Contains Recursion:</span>
+                        <strong id="metric-recursion">No</strong>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Space allocation check -->
+                  <div class="section-card">
+                    <h4><i data-lucide="hard-drive"></i> Memory Footprint</h4>
+                    <p id="space-explanation-text" class="reasoning-text"></p>
+                  </div>
+                </div>
+
+                <!-- Patterns -->
+                <div class="section-card" id="patterns-card">
+                  <h4><i data-lucide="activity"></i> Algorithmic Patterns Identified</h4>
+                  <div class="patterns-chips" id="result-patterns">
+                    <!-- Dynamic chips -->
+                  </div>
+                </div>
+                
+                <!-- Chart -->
+                <div class="section-card">
+                  <h4><i data-lucide="trending-up"></i> Big-O Complexity curves comparison</h4>
+                  <div class="chart-container">
+                    <canvas id="analysis-chart"></canvas>
+                  </div>
+                </div>
+                
+                <div class="button-row">
+                  <button id="save-analysis-btn" class="btn btn-secondary">
+                    <i data-lucide="save"></i> Save to History
+                  </button>
+                  <button id="copy-analysis-btn" class="btn btn-secondary">
+                    <i data-lucide="copy"></i> Copy Report
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- TAB 3: COMPARE TOOL -->
+        <section id="tab-compare" class="tab-pane">
+          <div class="compare-container glass-card">
+            <h2>Algorithm Comparison Console</h2>
+            <p class="subtitle">Select two algorithms to compare their parameters, behaviors, and complexities side-by-side.</p>
+            
+            <div class="compare-selectors">
+              <div class="selector-box">
+                <label for="compare-select-a">Algorithm A</label>
+                <select id="compare-select-a">
+                  <option value="">-- Select Algorithm --</option>
+                  <!-- Populated via Javascript -->
+                </select>
+              </div>
+              
+              <div class="vs-badge">VS</div>
+              
+              <div class="selector-box">
+                <label for="compare-select-b">Algorithm B</label>
+                <select id="compare-select-b">
+                  <option value="">-- Select Algorithm --</option>
+                  <!-- Populated via Javascript -->
+                </select>
+              </div>
+            </div>
+            
+            <div class="compare-results-area" id="compare-results-panel" style="display: none;">
+              <!-- Comparison Table -->
+              <div class="table-scroll-wrapper">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Parameter</th>
+                      <th id="compare-header-a" class="algo-a-col">Algorithm A</th>
+                      <th id="compare-header-b" class="algo-b-col">Algorithm B</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Category</strong></td>
+                      <td id="comp-category-a"></td>
+                      <td id="comp-category-b"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Best Case Time Complexity</strong></td>
+                      <td id="comp-best-a" class="complexity-cell"></td>
+                      <td id="comp-best-b" class="complexity-cell"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Average Case Time Complexity</strong></td>
+                      <td id="comp-avg-a" class="complexity-cell highlight-cell"></td>
+                      <td id="comp-avg-b" class="complexity-cell highlight-cell"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Worst Case Time Complexity</strong></td>
+                      <td id="comp-worst-a" class="complexity-cell"></td>
+                      <td id="comp-worst-b" class="complexity-cell"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Space Complexity</strong></td>
+                      <td id="comp-space-a" class="complexity-cell font-violet"></td>
+                      <td id="comp-space-b" class="complexity-cell font-violet"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Auxiliary Space</strong></td>
+                      <td id="comp-aux-a"></td>
+                      <td id="comp-aux-b"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Stability</strong></td>
+                      <td id="comp-stability-a"></td>
+                      <td id="comp-stability-b"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>In-place Operation</strong></td>
+                      <td id="comp-inplace-a"></td>
+                      <td id="comp-inplace-b"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Structure Class</strong></td>
+                      <td id="comp-recur-a"></td>
+                      <td id="comp-recur-b"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Key Advantages</strong></td>
+                      <td id="comp-adv-a" class="pro-con-cell"></td>
+                      <td id="comp-adv-b" class="pro-con-cell"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Key Disadvantages</strong></td>
+                      <td id="comp-disadv-a" class="pro-con-cell"></td>
+                      <td id="comp-disadv-b" class="pro-con-cell"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Charts -->
+              <div class="comparison-charts-row">
+                <div class="section-card">
+                  <h4>Growth Comparison (Input Size Growth)</h4>
+                  <div class="chart-container">
+                    <canvas id="comparison-chart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="compare-placeholder" id="compare-placeholder-el">
+              <i data-lucide="bar-chart-3"></i>
+              <h3>Awaiting Comparison Selections</h3>
+              <p>Choose two algorithms from the dropdown lists above to generate a side-by-side comparison matrix and complexity growth projection charts.</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- TAB 4: HISTORY -->
+        <section id="tab-history" class="tab-pane">
+          <div class="history-container glass-card">
+            <div class="card-header-actions">
+              <h2>Saved Code Analyses</h2>
+              <button id="clear-history-btn" class="btn btn-danger btn-sm" style="display: none;">
+                <i data-lucide="trash-2"></i> Clear History
+              </button>
+            </div>
+            <p class="subtitle">Access and review previous custom static code complexity results.</p>
+            
+            <div class="history-list" id="history-items-list">
+              <!-- Dynamically populated -->
+              <div class="result-placeholder">
+                <div class="placeholder-icon">
+                  <i data-lucide="archive"></i>
+                </div>
+                <h3>No History Records</h3>
+                <p>You haven't run any custom code analysis yet. Once you analyze code in the analyzer tab and click "Save to History", records will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+  </div>
+
+  <!-- DETAILS MODAL OVERLAY -->
+  <div class="modal-backdrop" id="detail-modal" style="display: none;">
+    <div class="modal-card">
+      <header class="modal-header">
+        <div class="modal-title-wrapper">
+          <span class="modal-category" id="modal-algo-category">Sorting</span>
+          <h2 id="modal-algo-name">Quick Sort</h2>
+        </div>
+        <button class="modal-close-btn" id="modal-close-trigger">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      
+      <div class="modal-content" id="printable-modal-content">
+        <p class="modal-desc" id="modal-algo-description"></p>
+        
+        <!-- Key Complexities Grid -->
+        <div class="modal-complexities-grid">
+          <div class="mc-card">
+            <span class="mc-title">Best Case Time</span>
+            <span class="mc-value" id="modal-best-case">O(n log n)</span>
+          </div>
+          <div class="mc-card highlight">
+            <span class="mc-title">Average Case Time</span>
+            <span class="mc-value" id="modal-average-case">O(n log n)</span>
+          </div>
+          <div class="mc-card">
+            <span class="mc-title">Worst Case Time</span>
+            <span class="mc-value" id="modal-worst-case">O(n²)</span>
+          </div>
+          <div class="mc-card violet">
+            <span class="mc-title">Space Complexity</span>
+            <span class="mc-value" id="modal-space">O(log n)</span>
+          </div>
+        </div>
+
+        <div class="modal-grid-two-cols">
+          <!-- Left: Characteristics -->
+          <div class="section-card">
+            <h4>Algorithm Structural Parameters</h4>
+            <table class="parameters-table">
+              <tr>
+                <td>Stability</td>
+                <td id="modal-stability">Stable</td>
+              </tr>
+              <tr>
+                <td>In-place</td>
+                <td id="modal-inplace">In-place</td>
+              </tr>
+              <tr>
+                <td>Structure Type</td>
+                <td id="modal-structure">Recursive</td>
+              </tr>
+              <tr>
+                <td>Auxiliary Space</td>
+                <td id="modal-aux-space">O(1)</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Right: Real-world Applications -->
+          <div class="section-card">
+            <h4>Real-world Applications</h4>
+            <p id="modal-applications" class="modal-text"></p>
+          </div>
+        </div>
+
+        <!-- Code Snippet Area -->
+        <div class="modal-grid-two-cols">
+          <div class="section-card">
+            <h4>Pseudocode</h4>
+            <pre class="pseudocode-pre"><code id="modal-pseudocode" class="language-plaintext"></code></pre>
+          </div>
+          <div class="section-card">
+            <h4>JavaScript Implementation</h4>
+            <pre class="code-pre"><code id="modal-code-example" class="language-javascript"></code></pre>
+          </div>
+        </div>
+
+        <!-- Execution Flowchart Simulation -->
+        <div class="section-card">
+          <h4>Execution Flow Overview</h4>
+          <div class="flowchart-visualizer" id="modal-flowchart">
+            <!-- Simulated nodes -->
+          </div>
+        </div>
+
+        <div class="modal-grid-two-cols">
+          <!-- Advantages -->
+          <div class="section-card border-green">
+            <h4 class="font-green"><i data-lucide="check-circle-2"></i> Key Advantages</h4>
+            <p id="modal-advantages" class="modal-text"></p>
+          </div>
+          
+          <!-- Disadvantages -->
+          <div class="section-card border-red">
+            <h4 class="font-red"><i data-lucide="alert-triangle"></i> Key Disadvantages</h4>
+            <p id="modal-disadvantages" class="modal-text"></p>
+          </div>
+        </div>
+
+        <!-- Optimization suggestions -->
+        <div class="section-card border-amber">
+          <h4 class="font-amber"><i data-lucide="lightbulb"></i> Optimization Suggestions</h4>
+          <p id="modal-optimizations" class="modal-text"></p>
+        </div>
+      </div>
+      
+      <footer class="modal-footer">
+        <button id="modal-pdf-btn" class="btn btn-primary">
+          <i data-lucide="download"></i> Download PDF Report
+        </button>
+        <button id="modal-close-bottom" class="btn btn-secondary">Close View</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- History Detail Modal -->
+  <div class="modal-backdrop" id="history-modal" style="display: none;">
+    <div class="modal-card">
+      <header class="modal-header">
+        <div class="modal-title-wrapper">
+          <span class="modal-category">History Record</span>
+          <h2 id="history-modal-title">Saved Analysis</h2>
+        </div>
+        <button class="modal-close-btn" id="history-modal-close">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <div class="modal-content">
+        <div class="result-banner">
+          <div class="complexity-badge time-badge">
+            <span class="badge-label">Time Complexity</span>
+            <span class="badge-value" id="history-modal-time"></span>
+          </div>
+          <div class="complexity-badge space-badge">
+            <span class="badge-label">Space Complexity</span>
+            <span class="badge-value" id="history-modal-space"></span>
+          </div>
+        </div>
+        <div class="section-card">
+          <h4>Reasoning</h4>
+          <p id="history-modal-reasoning" class="reasoning-text"></p>
+        </div>
+        <div class="section-card">
+          <h4>Source Code</h4>
+          <pre class="code-pre"><code id="history-modal-code" class="language-javascript"></code></pre>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button id="history-modal-delete" class="btn btn-danger">Delete Record</button>
+        <button id="history-modal-close-btn" class="btn btn-secondary">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

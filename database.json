@@ -1,0 +1,48 @@
+{
+  "history": [
+    {
+      "id": "ms74jiovvq2lm",
+      "timestamp": "2026-07-30T06:20:07.903Z",
+      "title": "Custom Analysis (javascript)",
+      "language": "javascript",
+      "code": "// Naive Exponential Fibonacci recursion\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  // Recursive branching\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "reasoning": "Detected recursive calls with a branching structure dividing the search space (similar to Merge/Quick Sort). Estimated time complexity: O(n log n). Space Complexity is estimated at O(n) due to linear call stack nesting overhead required by recursion.",
+        "timeBigO": "O(n log n)",
+        "spaceBigO": "O(n)"
+      },
+      "metrics": {
+        "totalLines": 8,
+        "logicalLines": 6,
+        "functionsCount": 1,
+        "maxNestingDepth": 0,
+        "hasRecursion": true,
+        "hasNestedLoops": false
+      }
+    },
+    {
+      "id": "ms74imsquyix0",
+      "timestamp": "2026-07-30T06:19:26.570Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Naive Exponential Fibonacci recursion\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  // Recursive branching\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "reasoning": "Detected recursive calls with a branching structure dividing the search space (similar to Merge/Quick Sort). Estimated time complexity: O(n log n). Space Complexity is estimated at O(n) due to linear call stack nesting overhead required by recursion.",
+        "timeBigO": "O(n log n)",
+        "spaceBigO": "O(n)"
+      },
+      "metrics": {
+        "totalLines": 8,
+        "logicalLines": 6,
+        "functionsCount": 1,
+        "maxNestingDepth": 0,
+        "hasRecursion": true,
+        "hasNestedLoops": false
+      }
+    }
+  ]
+}
