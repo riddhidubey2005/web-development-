@@ -1438,3 +1438,103 @@ html[data-theme="light"] .dark-icon { display: none; }
 .toast.success i { color: var(--color-success); }
 .toast.error { border-color: var(--color-danger); }
 .toast.error i { color: var(--color-danger); }
+
+/* ==========================================================================
+   Derivation Stepper / Timeline View
+   ========================================================================== */
+.derivation-stepper {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 10px;
+}
+
+/* Stepper vertical connection line */
+.derivation-stepper::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--border-glass) 100%);
+  z-index: 0;
+}
+
+.step-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px 16px 64px;
+  margin-bottom: 16px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  z-index: 1;
+}
+
+.step-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(147, 51, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.step-number-circle {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-input);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px var(--bg-card);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.step-card:hover .step-number-circle {
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+/* Different accent colors depending on the step types */
+.step-card:nth-child(even) .step-number-circle {
+  border-color: var(--color-violet);
+  color: var(--color-violet);
+}
+.step-card:nth-child(even):hover .step-number-circle {
+  background-color: var(--color-violet);
+  color: var(--text-inverse);
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.step-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.step-desc code {
+  font-family: var(--font-mono);
+  background-color: var(--bg-input);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+.step-card:nth-child(even) .step-desc code {
+  color: var(--color-violet);
+}

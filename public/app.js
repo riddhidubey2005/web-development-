@@ -402,22 +402,58 @@ function setupNavigation() {
 
 // Setup general event handlers
 function setupEventListeners() {
+  // Mode selection and API key settings
+  const modeSelect = document.getElementById('analyzer-mode-select');
+  const apiKeyInput = document.getElementById('api-key-input');
+  const apiKeyContainer = document.getElementById('api-key-container');
+
+  // Load saved preferences
+  const savedMode = localStorage.getItem('analyzer-mode') || 'local';
+  const savedApiKey = localStorage.getItem('gemini-api-key') || '';
+  
+  if (modeSelect) modeSelect.value = savedMode;
+  if (apiKeyInput) apiKeyInput.value = savedApiKey;
+  
+  if (apiKeyContainer) {
+    apiKeyContainer.style.display = savedMode === 'ai' ? 'flex' : 'none';
+  }
+
+  if (modeSelect) {
+    modeSelect.addEventListener('change', (e) => {
+      const mode = e.target.value;
+      localStorage.setItem('analyzer-mode', mode);
+      if (apiKeyContainer) {
+        apiKeyContainer.style.display = mode === 'ai' ? 'flex' : 'none';
+      }
+    });
+  }
+
+  if (apiKeyInput) {
+    apiKeyInput.addEventListener('input', (e) => {
+      localStorage.setItem('gemini-api-key', e.target.value);
+    });
+  }
+
   // Search bar
   const searchInput = document.getElementById('algo-search-input');
   const clearSearchBtn = document.getElementById('clear-search-btn');
   
-  searchInput.addEventListener('input', (e) => {
-    searchQuery = e.target.value;
-    clearSearchBtn.style.display = searchQuery ? 'flex' : 'none';
-    renderAlgorithmGrid();
-  });
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (clearSearchBtn) clearSearchBtn.style.display = searchQuery ? 'flex' : 'none';
+      renderAlgorithmGrid();
+    });
+  }
   
-  clearSearchBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    searchQuery = '';
-    clearSearchBtn.style.display = 'none';
-    renderAlgorithmGrid();
-  });
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.style.display = 'none';
+      renderAlgorithmGrid();
+    });
+  }
   
   // Category chips filtering
   const chips = document.querySelectorAll('#category-filter-chips .filter-chip');
@@ -496,31 +532,64 @@ async function runCodeAnalysis() {
   const code = document.getElementById('code-input').value;
   const language = document.getElementById('code-lang-select').value;
   const analyzeBtn = document.getElementById('analyze-btn');
+  const mode = document.getElementById('analyzer-mode-select').value;
+  const apiKey = document.getElementById('api-key-input').value;
   
   if (!code || code.trim() === '') {
     showToast('Please paste some code first.', 'error');
     return;
   }
-  
+
   analyzeBtn.disabled = true;
   analyzeBtn.innerHTML = '<span class="spinner" style="width: 16px; height: 16px; border-width: 2px; margin-bottom: 0;"></span> Analyzing...';
   
+  let targetMode = mode;
+  const headers = { 'Content-Type': 'application/json' };
+  
+  if (targetMode === 'ai') {
+    if (!apiKey || apiKey.trim() === '') {
+      showToast('Gemini API Key missing. Falling back to Local Heuristic Engine.', 'warning');
+      targetMode = 'local';
+    } else {
+      headers['x-gemini-key'] = apiKey.trim();
+    }
+  }
+
   try {
-    const response = await fetch('/api/analyze', {
+    let response = await fetch('/api/analyze', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, language })
+      headers: headers,
+      body: JSON.stringify({ code, language, mode: targetMode })
     });
     
-    if (!response.ok) throw new Error('Analysis failed');
-    const result = await response.json();
+    // Auto-fallback if Gemini AI mode returns an error response
+    if (!response.ok && targetMode === 'ai') {
+      const errRes = await response.json().catch(() => ({}));
+      console.warn('Gemini AI failed, falling back to local heuristic mode:', errRes.error);
+      showToast('Gemini AI call failed. Falling back to Local Heuristic Engine.', 'warning');
+      
+      targetMode = 'local';
+      delete headers['x-gemini-key'];
+      
+      response = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ code, language, mode: 'local' })
+      });
+    }
     
+    if (!response.ok) {
+      const errRes = await response.json();
+      throw new Error(errRes.error || 'Analysis failed');
+    }
+    
+    const result = await response.json();
     displayAnalysisResults(result.analysis);
     loadHistory(); // Reload history items
     showToast('Code analyzed successfully.');
   } catch (error) {
     console.error(error);
-    showToast('Code static analysis failed. Check syntax.', 'error');
+    showToast(`Analysis failed: ${error.message}`, 'error');
   } finally {
     analyzeBtn.disabled = false;
     analyzeBtn.innerHTML = '<i data-lucide="play"></i> Analyze Algorithm Complexity';
@@ -540,6 +609,22 @@ function displayAnalysisResults(analysis) {
   
   // Set reasoning
   document.getElementById('result-reasoning').textContent = analysis.complexity.reasoning;
+
+  // Set steps stepper timeline
+  const stepper = document.getElementById('derivation-stepper');
+  if (stepper) {
+    if (analysis.complexity.steps && analysis.complexity.steps.length > 0) {
+      stepper.innerHTML = analysis.complexity.steps.map(step => `
+        <div class="step-card">
+          <div class="step-number-circle">${step.num}</div>
+          <div class="step-title">${step.title}</div>
+          <div class="step-desc">${formatDescriptionCode(step.desc)}</div>
+        </div>
+      `).join('');
+    } else {
+      stepper.innerHTML = '<p class="reasoning-text">No step-by-step calculations derived.</p>';
+    }
+  }
   
   // Set metrics
   document.getElementById('metric-total-lines').textContent = analysis.metrics.totalLines;
@@ -922,6 +1007,22 @@ function openHistoryDetails(id) {
   document.getElementById('history-modal-time').textContent = item.complexity.time;
   document.getElementById('history-modal-space').textContent = item.complexity.space;
   document.getElementById('history-modal-reasoning').textContent = item.complexity.reasoning;
+
+  // Render steps in history modal
+  const stepper = document.getElementById('history-modal-stepper');
+  if (stepper) {
+    if (item.complexity.steps && item.complexity.steps.length > 0) {
+      stepper.innerHTML = item.complexity.steps.map(step => `
+        <div class="step-card">
+          <div class="step-number-circle">${step.num}</div>
+          <div class="step-title">${step.title}</div>
+          <div class="step-desc">${formatDescriptionCode(step.desc)}</div>
+        </div>
+      `).join('');
+    } else {
+      stepper.innerHTML = '<p class="reasoning-text">No step-by-step calculations saved for this record.</p>';
+    }
+  }
   
   const codeBlock = document.getElementById('history-modal-code');
   codeBlock.textContent = item.code;
@@ -965,4 +1066,14 @@ async function clearAllHistory() {
   } catch (e) {
     showToast('Failed to clear history.', 'error');
   }
+}
+
+// Markdown and Code formatting helper for derivation descriptions
+function formatDescriptionCode(text) {
+  if (!text) return '';
+  // Replace double asterisks with bold tags
+  let formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  // Replace backticks with inline code blocks
+  formatted = formatted.replace(/`(.*?)`/g, '<code>$1</code>');
+  return formatted;
 }

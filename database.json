@@ -1,6 +1,442 @@
 {
   "history": [
     {
+      "id": "msomi3yo3wahq",
+      "timestamp": "2026-08-11T12:15:00.240Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Naive Exponential Fibonacci recursion\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  // Recursive branching\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "complexity": {
+        "time": "O(2ⁿ)",
+        "space": "O(n)",
+        "reasoning": "Calculated Time Complexity is O(2ⁿ) based on the code execution paths, and Space Complexity is O(n) based on heap and stack parameters.",
+        "timeBigO": "O(2^n)",
+        "spaceBigO": "O(n)",
+        "steps": [
+          {
+            "num": 1,
+            "title": "Parse Source Code",
+            "desc": "Parsed code. Identified 1 function(s): `fibonacci()` (lines 2-8). Structured code segments for syntactic loops, conditionals, and variables validation."
+          },
+          {
+            "num": 2,
+            "title": "Identify Loops",
+            "desc": "No loops (for, while, do-while) detected in the code structure. Flow executes purely sequentially."
+          },
+          {
+            "num": 3,
+            "title": "Detect Nested Loops",
+            "desc": "No nested loop configurations found. Zero loop depth overhead; execution is constant-bounded."
+          },
+          {
+            "num": 4,
+            "title": "Identify Recursion & Recurrence Relation",
+            "desc": "Detected recursive branching function `fibonacci` calling itself 2 times on decremented inputs at lines [7]. Recurrence relation derived: `T(n) = 2T(n-1) + O(1)` (Exponential Tree)."
+          },
+          {
+            "num": 5,
+            "title": "Detect Logarithmic Operations",
+            "desc": "No logarithmic operations (variable halving, divisions, or binary searches) were detected. Input bounds scale sequentially."
+          },
+          {
+            "num": 6,
+            "title": "Count Dominant Operations",
+            "desc": "The dominant operations inside the deepest scope blocks consist of assignments and basic variable comparison operations. Based on execution flows, the total frequency count of these operations is represented by the mathematical expression: f(n) = c1 * 2^n."
+          },
+          {
+            "num": 7,
+            "title": "Ignore Constants & Lower-Order Terms",
+            "desc": "To analyze asymptotic growth as input size N becomes arbitrarily large (N -> infinity), we ignore constant multiplier coefficients and drop lower-order terms. From f(n) = c1 * 2^n, we discard constant factors to leave only the exponential base term."
+          },
+          {
+            "num": 8,
+            "title": "Simplify Expression into Big-O",
+            "desc": "Simplifying the highest-order growth rate results in a final Time Complexity of **O(2ⁿ)**. This notation dictates how the processing time scales relative to input size N."
+          },
+          {
+            "num": 9,
+            "title": "Calculate Space Complexity",
+            "desc": "Analyzed space parameters: Variables = O(1); Collections allocation = O(1); Call stack frame depth = O(n). Memory allocation scales linearly. Stack recursion depth requires O(n) frames, and heap collections utilize O(1) storage. Combined space complexity simplifies to O(n)."
+          },
+          {
+            "num": 10,
+            "title": "Final Summary",
+            "desc": "In summary, the algorithm has been evaluated with the following asymptotic complexity bounds:\n- **Time Complexity:** **O(2ⁿ)** (worst-case operational growth rate)\n- **Space Complexity:** **O(n)** (worst-case auxiliary memory footprint)\n\nThese characteristics define its performance profiles and optimization thresholds for production deployments."
+          }
+        ]
+      },
+      "metrics": {
+        "totalLines": 8,
+        "logicalLines": 6,
+        "functionsCount": 1,
+        "maxNestingDepth": 0,
+        "hasRecursion": true,
+        "hasNestedLoops": false
+      }
+    },
+    {
+      "id": "msoltr2npb1cx",
+      "timestamp": "2026-08-11T11:56:03.791Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Bubble Sort Algorithm\nfunction bubbleSort(arr) {\n  let n = arr.length;\n  let swapped;\n  do {\n    swapped = false;\n    for (let i = 1; i < n; i++) {\n      if (arr[i - 1] > arr[i]) {\n        // Swap elements\n        let temp = arr[i - 1];\n        arr[i - 1] = arr[i];\n        arr[i] = temp;\n        swapped = true;\n      }\n    }\n  } while (swapped);\n  return arr;\n}",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1)",
+        "reasoning": "Calculated Time Complexity is O(n²) based on the code execution paths, and Space Complexity is O(1) based on heap and stack parameters.",
+        "timeBigO": "O(n^2)",
+        "spaceBigO": "O(1)",
+        "steps": [
+          {
+            "num": 1,
+            "title": "Parse Source Code",
+            "desc": "Parsed code. Identified 1 function(s): `bubbleSort()` (lines 2-18). Structured code segments for syntactic loops, conditionals, and variables validation."
+          },
+          {
+            "num": 2,
+            "title": "Identify Loops",
+            "desc": "Detected 2 active loop structure(s): a `for` loop at line 7 (nesting level 2), a `while` loop at line 5 (nesting level 1). Analyzed loop declarations for control variables and bounds constraints."
+          },
+          {
+            "num": 3,
+            "title": "Detect Nested Loops",
+            "desc": "Found nested loop structures reaching a maximum depth of 2. The outer loops drive the scope execution, multiplying nested inner cycles. This nesting relationship leads to a combined mathematical iteration product of O(n^2)."
+          },
+          {
+            "num": 4,
+            "title": "Identify Recursion & Recurrence Relation",
+            "desc": "No recursive functions detected. No self-calling cycles or recurrence stack parameters to formulate. Recurrence relation: N/A."
+          },
+          {
+            "num": 5,
+            "title": "Detect Logarithmic Operations",
+            "desc": "No logarithmic operations (variable halving, divisions, or binary searches) were detected. Input bounds scale sequentially."
+          },
+          {
+            "num": 6,
+            "title": "Count Dominant Operations",
+            "desc": "The dominant operations inside the deepest scope blocks consist of element comparisons and swap assignments (e.g. array indexing and values swapping). Based on execution flows, the total frequency count of these operations is represented by the mathematical expression: f(n) = c1 * n^2 + c2 * n + c3."
+          },
+          {
+            "num": 7,
+            "title": "Ignore Constants & Lower-Order Terms",
+            "desc": "To analyze asymptotic growth as input size N becomes arbitrarily large (N -> infinity), we ignore constant multiplier coefficients and drop lower-order terms. From f(n) = c1 * n^2 + c2 * n + c3, we ignore the constant coefficients (c1, c2, c3) and drop the lower-order term 'c2 * n' as it is dominated by the quadratic rate of growth."
+          },
+          {
+            "num": 8,
+            "title": "Simplify Expression into Big-O",
+            "desc": "Simplifying the highest-order growth rate results in a final Time Complexity of **O(n²)**. This notation dictates how the processing time scales relative to input size N."
+          },
+          {
+            "num": 9,
+            "title": "Calculate Space Complexity",
+            "desc": "Analyzed space parameters: Variables = O(1); Collections allocation = O(1); Call stack frame depth = O(1). Only standard scalar values (indexes, loop counters, temporary variables) are declared. No dynamic arrays or recursive stack calls. Auxiliary space is constant O(1)."
+          },
+          {
+            "num": 10,
+            "title": "Final Summary",
+            "desc": "In summary, the algorithm has been evaluated with the following asymptotic complexity bounds:\n- **Time Complexity:** **O(n²)** (worst-case operational growth rate)\n- **Space Complexity:** **O(1)** (worst-case auxiliary memory footprint)\n\nThese characteristics define its performance profiles and optimization thresholds for production deployments."
+          }
+        ]
+      },
+      "metrics": {
+        "totalLines": 18,
+        "logicalLines": 16,
+        "functionsCount": 1,
+        "maxNestingDepth": 2,
+        "hasRecursion": false,
+        "hasNestedLoops": true
+      }
+    },
+    {
+      "id": "msoll74dsj14y",
+      "timestamp": "2026-08-11T11:49:24.685Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Naive Exponential Fibonacci recursion\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  // Recursive branching\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "complexity": {
+        "time": "O(2ⁿ)",
+        "space": "O(n)",
+        "reasoning": "Calculated Time Complexity is O(2ⁿ) based on the code execution paths, and Space Complexity is O(n) based on heap and stack parameters.",
+        "timeBigO": "O(2^n)",
+        "spaceBigO": "O(n)",
+        "steps": [
+          {
+            "num": 1,
+            "title": "Parse Source Code",
+            "desc": "Parsed code. Identified 1 function(s): `fibonacci()` (lines 2-8). Structured code segments for syntactic loops, conditionals, and variables validation."
+          },
+          {
+            "num": 2,
+            "title": "Identify Loops",
+            "desc": "No loops (for, while, do-while) detected in the code structure. Flow executes purely sequentially."
+          },
+          {
+            "num": 3,
+            "title": "Detect Nested Loops",
+            "desc": "No nested loop configurations found. Zero loop depth overhead; execution is constant-bounded."
+          },
+          {
+            "num": 4,
+            "title": "Identify Recursion & Recurrence Relation",
+            "desc": "Detected recursive branching function `fibonacci` calling itself 2 times on decremented inputs at lines [7]. Recurrence relation derived: `T(n) = 2T(n-1) + O(1)` (Exponential Tree)."
+          },
+          {
+            "num": 5,
+            "title": "Detect Logarithmic Operations",
+            "desc": "No logarithmic operations (variable halving, divisions, or binary searches) were detected. Input bounds scale sequentially."
+          },
+          {
+            "num": 6,
+            "title": "Count Dominant Operations",
+            "desc": "The dominant operations inside the deepest scope blocks consist of assignments and basic variable comparison operations. Based on execution flows, the total frequency count of these operations is represented by the mathematical expression: f(n) = c1 * 2^n."
+          },
+          {
+            "num": 7,
+            "title": "Ignore Constants & Lower-Order Terms",
+            "desc": "To analyze asymptotic growth as input size N becomes arbitrarily large (N -> infinity), we ignore constant multiplier coefficients and drop lower-order terms. From f(n) = c1 * 2^n, we discard constant factors to leave only the exponential base term."
+          },
+          {
+            "num": 8,
+            "title": "Simplify Expression into Big-O",
+            "desc": "Simplifying the highest-order growth rate results in a final Time Complexity of **O(2ⁿ)**. This notation dictates how the processing time scales relative to input size N."
+          },
+          {
+            "num": 9,
+            "title": "Calculate Space Complexity",
+            "desc": "Analyzed space parameters: Variables = O(1); Collections allocation = O(1); Call stack frame depth = O(n). Memory allocation scales linearly. Stack recursion depth requires O(n) frames, and heap collections utilize O(1) storage. Combined space complexity simplifies to O(n)."
+          },
+          {
+            "num": 10,
+            "title": "Final Summary",
+            "desc": "In summary, the algorithm has been evaluated with the following asymptotic complexity bounds:\n- **Time Complexity:** **O(2ⁿ)** (worst-case operational growth rate)\n- **Space Complexity:** **O(n)** (worst-case auxiliary memory footprint)\n\nThese characteristics define its performance profiles and optimization thresholds for production deployments."
+          }
+        ]
+      },
+      "metrics": {
+        "totalLines": 8,
+        "logicalLines": 6,
+        "functionsCount": 1,
+        "maxNestingDepth": 0,
+        "hasRecursion": true,
+        "hasNestedLoops": false
+      }
+    },
+    {
+      "id": "msolhwbra0itn",
+      "timestamp": "2026-08-11T11:46:50.727Z",
+      "title": "Custom Analysis (javascript)",
+      "language": "javascript",
+      "code": "// Bubble Sort Algorithm\nfunction bubbleSort(arr) {\n  let n = arr.length;\n  let swapped;\n  do {\n    swapped = false;\n    for (let i = 1; i < n; i++) {\n      if (arr[i - 1] > arr[i]) {\n        // Swap elements\n        let temp = arr[i - 1];\n        arr[i - 1] = arr[i];\n        arr[i] = temp;\n        swapped = true;\n      }\n    }\n  } while (swapped);\n  return arr;\n}",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1)",
+        "reasoning": "Calculated Time Complexity is O(n²) based on the code execution paths, and Space Complexity is O(1) based on heap and stack parameters.",
+        "timeBigO": "O(n^2)",
+        "spaceBigO": "O(1)",
+        "steps": [
+          {
+            "num": 1,
+            "title": "Parse Source Code",
+            "desc": "Parsed code. Identified 1 function(s): `bubbleSort()` (lines 2-18). Structured code segments for syntactic loops, conditionals, and variables validation."
+          },
+          {
+            "num": 2,
+            "title": "Identify Loops",
+            "desc": "Detected 2 active loop structure(s): a `for` loop at line 7 (nesting level 2), a `while` loop at line 5 (nesting level 1). Analyzed loop declarations for control variables and bounds constraints."
+          },
+          {
+            "num": 3,
+            "title": "Detect Nested Loops",
+            "desc": "Found nested loop structures reaching a maximum depth of 2. The outer loops drive the scope execution, multiplying nested inner cycles. This nesting relationship leads to a combined mathematical iteration product of O(n^2)."
+          },
+          {
+            "num": 4,
+            "title": "Identify Recursion & Recurrence Relation",
+            "desc": "No recursive functions detected. No self-calling cycles or recurrence stack parameters to formulate. Recurrence relation: N/A."
+          },
+          {
+            "num": 5,
+            "title": "Detect Logarithmic Operations",
+            "desc": "No logarithmic operations (variable halving, divisions, or binary searches) were detected. Input bounds scale sequentially."
+          },
+          {
+            "num": 6,
+            "title": "Count Dominant Operations",
+            "desc": "The dominant operations inside the deepest scope blocks consist of element comparisons and swap assignments (e.g. array indexing and values swapping). Based on execution flows, the total frequency count of these operations is represented by the mathematical expression: f(n) = c1 * n^2 + c2 * n + c3."
+          },
+          {
+            "num": 7,
+            "title": "Ignore Constants & Lower-Order Terms",
+            "desc": "To analyze asymptotic growth as input size N becomes arbitrarily large (N -> infinity), we ignore constant multiplier coefficients and drop lower-order terms. From f(n) = c1 * n^2 + c2 * n + c3, we ignore the constant coefficients (c1, c2, c3) and drop the lower-order term 'c2 * n' as it is dominated by the quadratic rate of growth."
+          },
+          {
+            "num": 8,
+            "title": "Simplify Expression into Big-O",
+            "desc": "Simplifying the highest-order growth rate results in a final Time Complexity of **O(n²)**. This notation dictates how the processing time scales relative to input size N."
+          },
+          {
+            "num": 9,
+            "title": "Calculate Space Complexity",
+            "desc": "Analyzed space parameters: Variables = O(1); Collections allocation = O(1); Call stack frame depth = O(1). Only standard scalar values (indexes, loop counters, temporary variables) are declared. No dynamic arrays or recursive stack calls. Auxiliary space is constant O(1)."
+          },
+          {
+            "num": 10,
+            "title": "Final Summary",
+            "desc": "In summary, the algorithm has been evaluated with the following asymptotic complexity bounds:\n- **Time Complexity:** **O(n²)** (worst-case operational growth rate)\n- **Space Complexity:** **O(1)** (worst-case auxiliary memory footprint)\n\nThese characteristics define its performance profiles and optimization thresholds for production deployments."
+          }
+        ]
+      },
+      "metrics": {
+        "totalLines": 18,
+        "logicalLines": 16,
+        "functionsCount": 1,
+        "maxNestingDepth": 2,
+        "hasRecursion": false,
+        "hasNestedLoops": true
+      }
+    },
+    {
+      "id": "msolgagi0am2f",
+      "timestamp": "2026-08-11T11:45:35.730Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Bubble Sort Algorithm\nfunction bubbleSort(arr) {\n  let n = arr.length;\n  let swapped;\n  do {\n    swapped = false;\n    for (let i = 1; i < n; i++) {\n      if (arr[i - 1] > arr[i]) {\n        // Swap elements\n        let temp = arr[i - 1];\n        arr[i - 1] = arr[i];\n        arr[i] = temp;\n        swapped = true;\n      }\n    }\n  } while (swapped);\n  return arr;\n}",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1)",
+        "reasoning": "Calculated Time Complexity is O(n²) based on the code execution paths, and Space Complexity is O(1) based on heap and stack parameters.",
+        "timeBigO": "O(n^2)",
+        "spaceBigO": "O(1)",
+        "steps": [
+          {
+            "num": 1,
+            "title": "Parse Source Code",
+            "desc": "Parsed code. Identified 1 function(s): `bubbleSort()` (lines 2-18). Structured code segments for syntactic loops, conditionals, and variables validation."
+          },
+          {
+            "num": 2,
+            "title": "Identify Loops",
+            "desc": "Detected 2 active loop structure(s): a `for` loop at line 7 (nesting level 2), a `while` loop at line 5 (nesting level 1). Analyzed loop declarations for control variables and bounds constraints."
+          },
+          {
+            "num": 3,
+            "title": "Detect Nested Loops",
+            "desc": "Found nested loop structures reaching a maximum depth of 2. The outer loops drive the scope execution, multiplying nested inner cycles. This nesting relationship leads to a combined mathematical iteration product of O(n^2)."
+          },
+          {
+            "num": 4,
+            "title": "Identify Recursion & Recurrence Relation",
+            "desc": "No recursive functions detected. No self-calling cycles or recurrence stack parameters to formulate. Recurrence relation: N/A."
+          },
+          {
+            "num": 5,
+            "title": "Detect Logarithmic Operations",
+            "desc": "No logarithmic operations (variable halving, divisions, or binary searches) were detected. Input bounds scale sequentially."
+          },
+          {
+            "num": 6,
+            "title": "Count Dominant Operations",
+            "desc": "The dominant operations inside the deepest scope blocks consist of element comparisons and swap assignments (e.g. array indexing and values swapping). Based on execution flows, the total frequency count of these operations is represented by the mathematical expression: f(n) = c1 * n^2 + c2 * n + c3."
+          },
+          {
+            "num": 7,
+            "title": "Ignore Constants & Lower-Order Terms",
+            "desc": "To analyze asymptotic growth as input size N becomes arbitrarily large (N -> infinity), we ignore constant multiplier coefficients and drop lower-order terms. From f(n) = c1 * n^2 + c2 * n + c3, we ignore the constant coefficients (c1, c2, c3) and drop the lower-order term 'c2 * n' as it is dominated by the quadratic rate of growth."
+          },
+          {
+            "num": 8,
+            "title": "Simplify Expression into Big-O",
+            "desc": "Simplifying the highest-order growth rate results in a final Time Complexity of **O(n²)**. This notation dictates how the processing time scales relative to input size N."
+          },
+          {
+            "num": 9,
+            "title": "Calculate Space Complexity",
+            "desc": "Analyzed space parameters: Variables = O(1); Collections allocation = O(1); Call stack frame depth = O(1). Only standard scalar values (indexes, loop counters, temporary variables) are declared. No dynamic arrays or recursive stack calls. Auxiliary space is constant O(1)."
+          },
+          {
+            "num": 10,
+            "title": "Final Summary",
+            "desc": "In summary, the algorithm has been evaluated with the following asymptotic complexity bounds:\n- **Time Complexity:** **O(n²)** (worst-case operational growth rate)\n- **Space Complexity:** **O(1)** (worst-case auxiliary memory footprint)\n\nThese characteristics define its performance profiles and optimization thresholds for production deployments."
+          }
+        ]
+      },
+      "metrics": {
+        "totalLines": 18,
+        "logicalLines": 16,
+        "functionsCount": 1,
+        "maxNestingDepth": 2,
+        "hasRecursion": false,
+        "hasNestedLoops": true
+      }
+    },
+    {
+      "id": "mscsihzz40ulw",
+      "timestamp": "2026-08-03T05:30:02.015Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Bubble Sort Algorithm\nfunction bubbleSort(arr) {\n  let n = arr.length;\n  let swapped;\n  do {\n    swapped = false;\n    for (let i = 1; i < n; i++) {\n      if (arr[i - 1] > arr[i]) {\n        // Swap elements\n        let temp = arr[i - 1];\n        arr[i - 1] = arr[i];\n        arr[i] = temp;\n        swapped = true;\n      }\n    }\n  } while (swapped);\n  return arr;\n}",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1)",
+        "reasoning": "Detected nested loops of depth 2 (double iteration). Estimated time: O(n²). Space Complexity is O(1) auxiliary space as only primitive variables are stored and no recursive stack frames are created.",
+        "timeBigO": "O(n^2)",
+        "spaceBigO": "O(1)"
+      },
+      "metrics": {
+        "totalLines": 18,
+        "logicalLines": 16,
+        "functionsCount": 1,
+        "maxNestingDepth": 2,
+        "hasRecursion": false,
+        "hasNestedLoops": true
+      }
+    },
+    {
+      "id": "mscsi4cnctbnc",
+      "timestamp": "2026-08-03T05:29:44.327Z",
+      "title": "Analysis - JAVASCRIPT Code",
+      "language": "javascript",
+      "code": "// Naive Exponential Fibonacci recursion\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  // Recursive branching\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "reasoning": "Detected recursive calls with a branching structure dividing the search space (similar to Merge/Quick Sort). Estimated time complexity: O(n log n). Space Complexity is estimated at O(n) due to linear call stack nesting overhead required by recursion.",
+        "timeBigO": "O(n log n)",
+        "spaceBigO": "O(n)"
+      },
+      "metrics": {
+        "totalLines": 8,
+        "logicalLines": 6,
+        "functionsCount": 1,
+        "maxNestingDepth": 0,
+        "hasRecursion": true,
+        "hasNestedLoops": false
+      }
+    },
+    {
+      "id": "mscshyvzoiwwh",
+      "timestamp": "2026-08-03T05:29:37.248Z",
+      "title": "Custom Analysis (javascript)",
+      "language": "javascript",
+      "code": "// Naive Exponential Fibonacci recursion\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  // Recursive branching\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "reasoning": "Detected recursive calls with a branching structure dividing the search space (similar to Merge/Quick Sort). Estimated time complexity: O(n log n). Space Complexity is estimated at O(n) due to linear call stack nesting overhead required by recursion.",
+        "timeBigO": "O(n log n)",
+        "spaceBigO": "O(n)"
+      },
+      "metrics": {
+        "totalLines": 8,
+        "logicalLines": 6,
+        "functionsCount": 1,
+        "maxNestingDepth": 0,
+        "hasRecursion": true,
+        "hasNestedLoops": false
+      }
+    },
+    {
       "id": "ms74jiovvq2lm",
       "timestamp": "2026-07-30T06:20:07.903Z",
       "title": "Custom Analysis (javascript)",

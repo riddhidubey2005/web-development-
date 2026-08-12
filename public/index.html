@@ -202,12 +202,27 @@
                     <option value="c">C</option>
                   </select>
                 </div>
+
+                <div class="setting-item">
+                  <label for="analyzer-mode-select"><i data-lucide="cpu"></i> Mode</label>
+                  <select id="analyzer-mode-select">
+                    <option value="local">Local Heuristic Engine</option>
+                    <option value="ai">Gemini AI Model</option>
+                  </select>
+                </div>
                 
                 <div class="setting-item upload-btn-wrapper">
                   <button class="btn btn-secondary btn-icon-only" id="upload-trigger" title="Upload Code File">
-                    <i data-lucide="upload-cloud"></i> Upload File
+                    <i data-lucide="upload-cloud"></i> Upload
                   </button>
                   <input type="file" id="file-uploader" accept=".js,.py,.java,.cpp,.c,.h" style="display: none;" />
+                </div>
+              </div>
+
+              <div class="analyzer-settings" id="api-key-container" style="display: none; margin-top: 12px; margin-bottom: 16px;">
+                <div class="setting-item">
+                  <label for="api-key-input"><i data-lucide="key"></i> Gemini API Key</label>
+                  <input type="password" id="api-key-input" style="background-color: var(--bg-input); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; width: 100%;" placeholder="Paste your Gemini API Key here..." />
                 </div>
               </div>
               
@@ -256,8 +271,11 @@ function myAlgorithm(n) {
                 
                 <!-- Reasoning -->
                 <div class="section-card">
-                  <h4><i data-lucide="info"></i> Complexity Derivation</h4>
-                  <p id="result-reasoning" class="reasoning-text"></p>
+                  <h4><i data-lucide="info"></i> Complexity Derivation Steps</h4>
+                  <p id="result-reasoning" class="reasoning-text" style="margin-bottom: 20px; font-weight: 500; color: var(--text-main);"></p>
+                  <div class="derivation-stepper" id="derivation-stepper">
+                    <!-- Dynamic steps will be injected here -->
+                  </div>
                 </div>
 
                 <div class="analysis-grid-layout">
@@ -605,8 +623,11 @@ function myAlgorithm(n) {
           </div>
         </div>
         <div class="section-card">
-          <h4>Reasoning</h4>
-          <p id="history-modal-reasoning" class="reasoning-text"></p>
+          <h4>Reasoning & Derivation Steps</h4>
+          <p id="history-modal-reasoning" class="reasoning-text" style="margin-bottom: 16px; font-weight: 500; color: var(--text-main);"></p>
+          <div class="derivation-stepper" id="history-modal-stepper">
+            <!-- Dynamic steps -->
+          </div>
         </div>
         <div class="section-card">
           <h4>Source Code</h4>
